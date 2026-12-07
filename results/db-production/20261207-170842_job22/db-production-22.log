@@ -1,0 +1,463 @@
+=== host db010, env environments/deepbayou/production, spack 1.2.2 (3e19345b6e12f5ff1b874f4059622fc6a1fd804a), repo 79d01ec ===
+==> Starting concretization pool with 16 processes
+==> Concretized 29 specs:
+[+]  olmrcoy  boost@1.90.0~atomic~charconv~chrono~clanglibcpp~container~context~contract~conversion~date_time~debug~exception~fiber~filesystem~graph~graph_parallel~icu~iostreams~json~locale~log~math~mpi~mqtt5+multithreaded~nowide~numpy~openmethod~pic~program_options~python~random~regex~serialization+shared~signals2~singlethreaded~stacktrace~system~taggedlayout~test~thread~timer~type_erasure~url~versionedlayout~wave build_system=generic cxxstd=11 patches:=7845717,8e3faa2,a440f96 visibility=hidden platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  vrzte5o      ^compiler-wrapper@1.1.0 build_system=generic platform=linux os=almalinux10 target=cascadelake
+[e]  ufp3xj3      ^glibc@2.39 build_system=autotools platform=linux os=almalinux10 target=x86_64
+[e]  7p7nd2h      ^intel-oneapi-compilers@2026.2.0~amd+envmods~fix_rt_linkage~nvidia build_system=generic languages:='c,c++,fortran' platform=linux os=almalinux10 target=x86_64
+[+]  mmksqdc      ^intel-oneapi-runtime@2026.2.0 build_system=generic platform=linux os=almalinux10 target=cascadelake
+ -   7ybvtwe  bowtie2@2.5.4 build_system=makefile platform=linux os=almalinux10 target=cascadelake %cxx=oneapi@2026.2.0
+[+]  oxc3ij7      ^gmake@4.4.1~guile build_system=generic platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+ -   iwfoa5q      ^intel-tbb@2023.0.0~ipo+shared+tm build_system=cmake build_type=Release cxxstd=default generator=make platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  zc5tgyn      ^perl@5.42.0+cpanm+opcode+open+shared+threads build_system=generic platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+[+]  7ca7xu5          ^berkeley-db@18.1.40+cxx~docs+stl build_system=autotools patches:=26090f4,b231fcc platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  5rrquco          ^gdbm@1.26 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+[+]  2ywpydy          ^less@692 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+ -   jprhrje      ^python@3.14.5+bz2+ctypes+dbm~debug~freethreading+libxml2+lzma~optimizations+pic+pyexpat+pythoncmd+readline+shared+sqlite3+ssl~static~tests~tkinter+uuid+zlib+zstd build_system=generic platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  6hhlayy          ^expat@2.8.1+libbsd build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  ugwhno5              ^libbsd@0.12.2 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+[+]  tsgw43b                  ^libmd@1.1.0 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+ -   pelyjc2          ^gettext@1.0+bzip2+curses+git~libunistring+libxml2+pic+shared~tar+xz build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  bn2ikee          ^libffi@3.5.2 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  j6qxvjo          ^openssl@3.6.1~docs+shared build_system=generic certs=mozilla platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  sufcjsu          ^sqlite@3.53.1+column_metadata+fts+rtree build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+[+]  qgaqami          ^util-linux-uuid@2.41 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+[+]  45qkvzu          ^xz@5.8.3~pic build_system=autotools libs:=shared,static platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+[+]  n7spikc      ^readline@8.3 build_system=autotools patches:=21f0a03,72dee13,e273643 platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+[+]  tdqj6ht      ^zlib-ng@2.3.3+compat+new_strategies+opt+pic+shared build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  pmjb7fp  bwa@0.7.19 build_system=generic platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+ -   ebh6euq  cmake@3.31.11~doc+ncurses+ownlibs~qtgui build_system=generic build_type=Release platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+ -   bo3vrd2      ^curl@8.20.0~gssapi~ldap~libidn2~librtmp~libssh~libssh2+nghttp2 build_system=autotools libs:=shared,static tls:=openssl platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  4e5kxxi          ^nghttp2@1.67.1 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  zevzdqg      ^ncurses@6.6~symlinks+termlib abi=none build_system=autotools patches:=7a351bc platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+ -   bfzksna  cosma@2.8.4~apps~cuda~gpu_direct~ipo~profiling~rocm~scalapack+shared~tests build_system=cmake build_type=Release generator=make platform=linux os=almalinux10 target=cascadelake %c,cxx,fortran=oneapi@2026.2.0
+ -   krr2ikf      ^costa@2.3.2~apps~benchmarks~ipo~profiling~scalapack+shared~tests build_system=cmake build_type=Release generator=make platform=linux os=almalinux10 target=cascadelake %cxx=oneapi@2026.2.0
+[e]  d73huag      ^intel-oneapi-mkl@2026.2.0~cluster+envmods~gfortran~ilp64+shared build_system=generic mpi_family=none threads=none platform=linux os=almalinux10 target=x86_64
+[e]  bamabnc      ^intel-oneapi-mpi@2021.19.0~classic-names+envmods~external-libfabric~generic-names~ilp64 build_system=generic platform=linux os=almalinux10 target=x86_64
+ -   jfwnw7m  cp2k@2026.1~cosma+cuda~cuda_arch_35_k20x~cuda_fft+dbm_gpu~deepmd~dftd4~dlaf~elpa~enable_regtests~greenx+grid_gpu~grpp~hdf5~hip_backend_cuda~ipo+libint~libvori+libxc+mpi~mpi_f08~opencl+openmp~pexsi~plumed+pw_gpu~pytorch~rocm~sirius~smeagol~spglib~spla~tblite~trexio build_system=cmake build_type=Release cuda_arch:=70 generator=ninja lmax=5 smm=libxsmm platform=linux os=almalinux10 target=cascadelake %c,cxx,fortran=gcc@14
+[+]  jxiuavj      ^cmake@3.31.11~doc+ncurses+ownlibs~qtgui build_system=generic build_type=Release platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+[+]  wtahree          ^ncurses@6.6~symlinks+termlib abi=none build_system=autotools patches:=7a351bc platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+[e]  xx4id7x      ^cuda@12.9.1~allow-unsupported-compilers~dev build_system=generic platform=linux os=almalinux10 target=x86_64
+ -   obzvzmt      ^dbcsr@2.9.1+cuda~cuda_arch_35_k20x~examples~ipo+mpi~mpi_f08~opencl+openmp~rocm+shared~tests build_system=cmake build_type=Release cuda_arch:=70 generator=ninja smm=libxsmm platform=linux os=almalinux10 target=cascadelake %c,cxx,fortran=gcc@14
+[+]  w2qhmmc      ^fftw@3.3.11+mpi+openmp~pfft_patches+shared build_system=autotools precision:=double,float platform=linux os=almalinux10 target=cascadelake %c,fortran=gcc@14
+[e]  jzrbfde      ^gcc@14+binutils+bootstrap~graphite+libsanitizer~mold~nvptx~piclibs~profiled~strip build_system=autotools build_type=RelWithDebInfo languages:='c,c++,fortran' platform=linux os=almalinux10 target=x86_64
+[+]  aymjqwl      ^gcc-runtime@14 build_system=generic platform=linux os=almalinux10 target=cascadelake
+ -   ffwg3bf      ^libint@2.11.2~cxx~debug+fma+fortran~generic+shared build_system=autotools tune=cp2k-lmax-5 platform=linux os=almalinux10 target=cascadelake %c,cxx,fortran=gcc@14
+[+]  df4ekkx          ^boost@1.90.0~atomic~charconv~chrono~clanglibcpp~container~context~contract~conversion~date_time~debug~exception~fiber~filesystem~graph~graph_parallel~icu~iostreams~json~locale~log~math~mpi~mqtt5+multithreaded~nowide~numpy~openmethod~pic~program_options~python~random~regex~serialization+shared~signals2~singlethreaded~stacktrace~system~taggedlayout~test~thread~timer~type_erasure~url~versionedlayout~wave build_system=generic cxxstd=11 patches:=a440f96 visibility=hidden platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+ -   5nbeaaw          ^gmp@6.3.0+cxx build_system=autotools libs:=shared,static platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+ -   wwcusd4      ^libxc@7.0.0~cuda+fhc+fortran~ipo~kxc~lxc+shared build_system=cmake build_type=Release generator=ninja platform=linux os=almalinux10 target=cascadelake %c,fortran=gcc@14
+ -   gtmc72h      ^libxsmm@1.17~debug~generator~header-only~large_jit_buffer~shared blas=default build_system=makefile platform=linux os=almalinux10 target=cascadelake %c,cxx,fortran=gcc@14
+[+]  2y2ejw4          ^binutils@2.46.1~debuginfod+gas~gprofng~headers~interwork+ld~libiberty~lto~nls~pgo+plugins build_system=autotools compress_debug_sections=zlib libs:=shared,static platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+ -   pywzzob      ^netlib-scalapack@2.2.3~ipo~pic+shared build_system=cmake build_type=Release generator=make platform=linux os=almalinux10 target=cascadelake %c,fortran=gcc@14
+ -   3nlzv3e      ^ninja@1.13.2+re2c build_system=generic platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+ -   vq2doqy          ^re2c@4.4 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+ -   3ghgheo      ^openblas@0.3.33~bignuma~consistent_fpcsr+dynamic_dispatch+fortran~ilp64+locking+pic+shared~static build_system=makefile max_num_threads=512 patches:=723ddc1 symbol_suffix=none threads=openmp platform=linux os=almalinux10 target=cascadelake %c,cxx,fortran=gcc@14
+[+]  mhd5rtt      ^pkgconf@2.5.1 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+ -   hj33wwu      ^py-fypp@3.2 build_system=python_pip platform=linux os=almalinux10 target=cascadelake
+ -   42l2coj          ^py-pip@26.1.2 build_system=generic platform=linux os=almalinux10 target=cascadelake
+ -   bsdsnfa          ^py-setuptools@82.0.1 build_system=generic platform=linux os=almalinux10 target=cascadelake
+ -   igoh27m          ^py-wheel@0.45.1 build_system=generic platform=linux os=almalinux10 target=cascadelake
+ -   jefqha2          ^python-venv@1.0 build_system=generic platform=linux os=almalinux10 target=cascadelake
+ -   hhi3g7w      ^py-numpy@2.4.6 build_system=python_pip patches:=873745d platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+ -   rvlbltw          ^py-cython@3.2.4 build_system=python_pip platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+ -   qca4abc          ^py-meson-python@0.19.0 build_system=python_pip platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+ -   x4wvrvs              ^meson@1.11.1 build_system=python_pip patches:=0f0b1bd platform=linux os=almalinux10 target=cascadelake
+ -   lzcdx2e              ^py-packaging@26.2 build_system=python_pip platform=linux os=almalinux10 target=cascadelake
+ -   x4xpell                  ^py-flit-core@3.12.0 build_system=python_pip platform=linux os=almalinux10 target=cascadelake
+ -   optwqdi              ^py-pyproject-metadata@0.11.0 build_system=python_pip platform=linux os=almalinux10 target=cascadelake
+ -   x2azogq      ^python@3.14.5+bz2+ctypes+dbm~debug~freethreading+libxml2+lzma~optimizations+pic+pyexpat+pythoncmd+readline+shared+sqlite3+ssl~static~tests~tkinter+uuid+zlib+zstd build_system=generic platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+[+]  zb4p5iy          ^bzip2@1.0.8~debug~pic+shared build_system=generic platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  fdqw4fs          ^gdbm@1.26 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  pf6c2w6          ^libffi@3.5.2 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+[+]  jyav7y4          ^readline@8.3 build_system=autotools patches:=21f0a03,72dee13,e273643 platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  lc5tfdu          ^sqlite@3.53.1+column_metadata+fts+rtree build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  yiernci          ^util-linux-uuid@2.41 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  g4kqb7b          ^xz@5.8.3~pic build_system=autotools libs:=shared,static platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  i3qkwbl          ^zstd@1.5.7~programs build_system=makefile libs:=shared,static platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+ -   ejmj7hj  eigen@5.0.1~blas~ipo~lapack~nightly~rocm build_system=cmake build_type=Release generator=make platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  ux7rsv4  fftw@3.3.11+mpi~openmp~pfft_patches+shared build_system=autotools precision:=double,float platform=linux os=almalinux10 target=cascadelake %c,fortran=oneapi@2026.2.0
+ -   vyoe565  git@2.53.0+man+nls+perl+subtree~tcltk build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  kzwbhvr      ^autoconf@2.72 build_system=autotools platform=linux os=almalinux10 target=cascadelake
+[+]  jnj4wob      ^automake@1.18.1 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  rgx46ze      ^curl@8.20.0~gssapi~ldap~libidn2~librtmp~libssh~libssh2+nghttp2 build_system=autotools libs:=shared,static tls:=openssl platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+[+]  yufdoez          ^nghttp2@1.67.1 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+[+]  tjmwpfu      ^diffutils@3.12 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  iylah7b      ^expat@2.8.1+libbsd build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+[+]  wy7p3od          ^libbsd@0.12.2 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  wr5xwwf              ^libmd@1.1.0 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+ -   vv2mxkn      ^gettext@1.0+bzip2+curses+git~libunistring+libxml2+pic+shared~tar+xz build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+[+]  pq2v3rq          ^libxml2@2.15.3+pic~python+shared build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  jgndvdj      ^gmake@4.4.1~guile build_system=generic platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  o6fzqur      ^libiconv@1.18 build_system=autotools libs:=shared,static platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  vpb4yoq      ^libidn2@2.3.8 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  ejg5yfa          ^libunistring@1.4.2 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+ -   yz4qjje      ^libtool@2.5.4 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  yffikq3          ^file@5.46+static build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+ -   47qtswq          ^findutils@4.10.0 build_system=autotools patches:=440b954 platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  o42y5gp      ^m4@1.4.21+sigsegv build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+[+]  wbitffy          ^libsigsegv@2.15 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+ -   kfipdv7      ^openssh@10.3p1+gssapi build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+ -   x3dluzz          ^krb5@1.22.2+shared build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+[+]  qqhwh7w              ^bison@3.8.2~color build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+[+]  onnc55u          ^libedit@3.1-20251016 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  jorelq3          ^libxcrypt@4.5.2~obsolete_api build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  hini5zw      ^openssl@3.6.1~docs+shared build_system=generic certs=mozilla platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+[+]  73whxxo          ^ca-certificates-mozilla@2026-03-19 build_system=generic platform=linux os=almalinux10 target=cascadelake
+[+]  hnujszh      ^pcre2@10.44~jit+multibyte+pic build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  e3y3hxi      ^perl@5.42.0+cpanm+opcode+open+shared+threads build_system=generic platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  rs4ni5s          ^berkeley-db@18.1.40+cxx~docs+stl build_system=autotools patches:=26090f4,b231fcc platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+[+]  64slua3          ^less@692 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=gcc@14
+[+]  vqabfjc      ^zlib-ng@2.3.3+compat+new_strategies+opt+pic+shared build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+[+]  ppklb7m  gsl@2.8~external-cblas+pic+shared build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+ -   rtvlg27  hdf5@1.14.6~cxx~fortran~hl~ipo~java~map+mpi+shared~subfiling~szip~threadsafe+tools api=default build_system=cmake build_type=Release generator=make platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+[+]  zzwb5tn      ^pkgconf@2.5.1 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+ -   cec57oa  hisat2@2.2.1~sra build_system=makefile platform=linux os=almalinux10 target=cascadelake
+[+]  psbdycr  hwloc@2.13.0~cairo~cuda~gl~level_zero~libudev+libxml2~nvml~opencl+pci~rocm build_system=autotools libs:=shared,static patches:=b4db98b platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  7nknyfc      ^libpciaccess@0.17 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+[+]  q5uefpk          ^util-macros@1.20.2 build_system=autotools platform=linux os=almalinux10 target=cascadelake
+[+]  33pua2u      ^libxml2@2.15.3+pic~python+shared build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+[+]  e664nhm          ^libiconv@1.18 build_system=autotools libs:=shared,static platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+ -   ilc3d5d  hypre@3.1.0~caliper~complex~cuda~debug~fortran~gptune~gpu-aware-mpi~gpu-profiling~int64~ipo+lapack~magma~mixedint+mpi~openmp~rocm+shared~superlu-dist~sycl~umpire~unified-memory build_system=cmake build_type=Release cxxstd=17 generator=make patches:=cd0b67e precision=double platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+[+]  h6j57n6  lammps@20250722.3~adios~amoeba~asphere~atc~awpmd~bocs~body~bpm~brownian~cg-dna~cg-spica~class2~colloid~colvars~compress~coreshell+cuda~cuda_mps~curl~dielectric~diffraction~dipole~dpd-basic~dpd-meso~dpd-react~dpd-smooth~drude~eff~electrode~extra-command~extra-compute~extra-dump~extra-fix~extra-molecule~extra-pair~fep~ffmpeg~granular~h5md~heffte~intel~interlayer~ipo~jpeg~kim~kokkos+kspace~latboltz~lepton+lib~machdyn~manifold+manybody~mc~mdi~meam~mesont~mgpt~misc~ml-hdnnp~ml-iap~ml-pace~ml-pod~ml-rann~ml-snap~ml-uf3~mofff+molecule~molfile+mpi~netcdf~opencl+openmp~openmp-package~opt~orient~peri~phonon~plugin~plumed~png~poems~ptm~python~qeq~qtb~reaction~reaxff~replica~rheo+rigid~rocm~scafacos~shock~smtbq~sph~spin~srd~tally~tools~uef~voronoi~vtk~yaff build_system=cmake build_type=Release cuda_arch:=70 fft=fftw3 fftw_precision=double generator=make gpu_precision=mixed lammps_sizes=smallbig platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+[+]  5upukdt      ^fftw@3.3.11+mpi~openmp~pfft_patches+shared build_system=autotools precision:=double,float platform=linux os=almalinux10 target=cascadelake %c,fortran=gcc@14
+ -   5vyss6k  metis@5.1.0~gdb~int64~ipo~no_warning~real64+shared build_system=cmake build_type=Release generator=make patches:=4991da9,93a7903 platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+ -   thuyoni  namd@3.0.3~avxtiles+cuda~memopt~rocm~single_node_gpu build_system=makefile cuda_arch:=70 fftw=3 interface=tcl platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+[+]  hjo7krg      ^charmpp@8.0.0~cuda+fortran~omp~papi+production~pthreads+shared+smp~syncft~tcp~tracing backend=netlrts build-target='charm++' build_system=generic pmi=none platform=linux os=almalinux10 target=cascadelake %c,cxx,fortran=gcc@14
+[+]  qgrfqtz      ^tcl@8.6.17 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=gcc@14
+ -   f4wy3h7  netcdf-c@4.10.0+blosc~byterange~dap~fsync~hdf4~jna~logging+mpi~nczarr_zip+optimize~parallel-netcdf+pic+shared+szip+zstd build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+[+]  37a6p7b      ^bzip2@1.0.8~debug~pic+shared build_system=generic platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+ -   ufiamih      ^c-blosc@1.21.6+avx2~ipo build_system=cmake build_type=Release generator=make platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  hxgrulb          ^lz4@1.10.0+pic build_system=makefile libs:=shared,static platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+ -   tsojmr3          ^snappy@1.2.1~ipo+pic+shared build_system=cmake build_type=Release generator=make platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+ -   y5qkvci      ^hdf5@1.14.6~cxx~fortran+hl~ipo~java~map+mpi+shared~subfiling~szip~threadsafe+tools api=default build_system=cmake build_type=Release generator=make platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+ -   qizwfnf      ^libaec@1.1.4~ipo+shared build_system=cmake build_type=Release generator=make platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  rrupryc      ^zstd@1.5.7~programs build_system=makefile libs:=shared,static platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+ -   a6egage  netcdf-cxx4@4.3.1~doc~ipo+pic+shared~tests build_system=cmake build_type=Release generator=make platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+ -   arzo6vr      ^netcdf-c@4.10.0+blosc~byterange~dap~fsync~hdf4~ipo~jna~logging+mpi~nczarr_zip+optimize~parallel-netcdf+pic+shared+szip+zstd build_system=cmake build_type=Release generator=make platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+ -   cijcpzj  netcdf-fortran@4.6.2~doc+pic+shared build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,fortran=oneapi@2026.2.0
+ -   ynm6csr  parallel-netcdf@1.14.1~burstbuffer+cxx~examples+fortran+pic+shared build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx,fortran=oneapi@2026.2.0
+[+]  rntrmrt      ^m4@1.4.21+sigsegv build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  pp3aedp          ^libsigsegv@2.15 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+ -   xnury34  parmetis@4.0.3~gdb~int64~ipo+shared build_system=cmake build_type=Release generator=make patches:=4f89253,50ed208,704b84f platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+ -   5ddqxrt  petsc@3.25.2~X~batch~cgns~complex~cuda~debug+double+examples~exodusii~fftw+fortran+fortran-bindings~giflib~hdf5~hpddm~hwloc~hypre~int64~jpeg~knl~kokkos~libpng~libyaml~memkind~metis~mkl-pardiso~ml~mmg~moab~mpfr+mpi~mumps~openmp~p4est~parmmg~ptscotch~random123~rocm~saws~scalapack+shared~strumpack~suite-sparse~superlu-dist~sycl~tetgen~valgrind~zoltan build_system=generic clanguage=C memalign=none platform=linux os=almalinux10 target=cascadelake %c,cxx,fortran=oneapi@2026.2.0
+[+]  svdi2wf      ^diffutils@3.12 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+ -   wnelifp  revbayes@1.2.2~ipo+mpi build_system=cmake build_type=Release generator=make platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+ -   64gt765      ^boost@1.90.0+atomic~charconv+chrono~clanglibcpp~container~context~contract~conversion+date_time~debug+exception~fiber+filesystem+graph~graph_parallel+icu+iostreams~json+locale+log+math~mpi~mqtt5+multithreaded~nowide~numpy~openmethod~pic+program_options~python+random+regex+serialization+shared~signals2~singlethreaded~stacktrace+system~taggedlayout+test+thread+timer~type_erasure~url~versionedlayout+wave build_system=generic cxxstd=11 patches:=7845717,8e3faa2,a440f96 visibility=hidden platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+ -   bdxpipd          ^icu4c@74.2 build_system=autotools cxxstd=11 platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  ghzmexl              ^autoconf@2.72 build_system=autotools platform=linux os=almalinux10 target=cascadelake
+[+]  hulyyab              ^automake@1.18.1 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+ -   2blmtq4              ^libtool@2.5.4 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+[+]  hfscmn5                  ^file@5.46+static build_system=autotools platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+ -   d3nmb25                  ^findutils@4.10.0 build_system=autotools patches:=440b954 platform=linux os=almalinux10 target=cascadelake %c=oneapi@2026.2.0
+ -   fc5oqi3  spades@4.0.0~ipo~sra~tools build_system=cmake build_type=Release generator=make platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  ditykj7  star@2.7.11b build_system=makefile platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  4q53qqa      ^xxd-standalone@8.2.1201 build_system=makefile platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  js4p64g      ^zlib@1.3.2+optimize+pic+shared build_system=makefile platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+ -   6we6if7  superlu-dist@9.2.1~cuda~int64~ipo~openmp+parmetis~rocm+shared build_system=cmake build_type=Release generator=make platform=linux os=almalinux10 target=cascadelake %c,cxx,fortran=oneapi@2026.2.0
+[+]  qpknpkc  valgrind@3.27.1+boost+mpi+only64bit~ubsan build_system=autotools libs:=shared,static platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  7kzoqxy      ^boost@1.90.0+atomic~charconv+chrono~clanglibcpp~container~context~contract~conversion~date_time~debug+exception~fiber~filesystem~graph~graph_parallel~icu~iostreams~json~locale~log~math~mpi~mqtt5+multithreaded~nowide~numpy~openmethod~pic~program_options~python~random~regex~serialization+shared~signals2~singlethreaded~stacktrace+system~taggedlayout~test+thread~timer~type_erasure~url~versionedlayout~wave build_system=generic cxxstd=11 patches:=7845717,8e3faa2,a440f96 visibility=hidden platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+[+]  7cwfoo5  vcftools@0.1.17 build_system=autotools platform=linux os=almalinux10 target=cascadelake %c,cxx=oneapi@2026.2.0
+
+=== spack install -j 48 (watchdog: 85180s, 0 = none) ===
+[ ] vv2mxkn gettext@1.0 staging (0s)
+[ ] 3ghgheo openblas@0.3.33 staging (0s)
+[ ] bo3vrd2 curl@8.20.0 staging (0s)
+[ ] pelyjc2 gettext@1.0 staging (0s)
+[ ] vv2mxkn gettext@1.0 autoreconf (1s)
+[ ] vv2mxkn gettext@1.0 configure (1s)
+[ ] bo3vrd2 curl@8.20.0 autoreconf (1s)
+[ ] bo3vrd2 curl@8.20.0 configure (1s)
+[ ] 3ghgheo openblas@0.3.33 edit (1s)
+[ ] 3ghgheo openblas@0.3.33 build (1s)
+[ ] pelyjc2 gettext@1.0 autoreconf (1s)
+[ ] pelyjc2 gettext@1.0 configure (1s)
+[ ] thuyoni namd@3.0.3 staging (2s)
+[ ] ynm6csr parallel-netcdf@1.14.1 staging (2s)
+[ ] ynm6csr parallel-netcdf@1.14.1 autoreconf (2s)
+[ ] ynm6csr parallel-netcdf@1.14.1 configure (2s)
+[ ] thuyoni namd@3.0.3 edit (2s)
+[ ] thuyoni namd@3.0.3 build (2s)
+[ ] bo3vrd2 curl@8.20.0 build (36s)
+[ ] bo3vrd2 curl@8.20.0 install (49s)
+[ ] ynm6csr parallel-netcdf@1.14.1 build (51s)
+[+] bo3vrd2 curl@8.20.0 /usr/local/packages/linux-rhel10-cascadelake/curl/8.20.0-bo3vrd2 (52s)
+[ ] ebh6euq cmake@3.31.11 staging (0s)
+[ ] ebh6euq cmake@3.31.11 bootstrap (1s)
+[ ] thuyoni namd@3.0.3 install (1m42s)
+[+] thuyoni namd@3.0.3 /usr/local/packages/linux-rhel10-cascadelake/namd/3.0.3-thuyoni (1m45s)
+[ ] ebh6euq cmake@3.31.11 build (57s)
+[ ] vv2mxkn gettext@1.0 build (2m32s)
+[ ] ebh6euq cmake@3.31.11 install (1m42s)
+[+] ebh6euq cmake@3.31.11 /usr/local/packages/linux-rhel10-cascadelake/cmake/3.31.11-ebh6euq (1m51s)
+[ ] qizwfnf libaec@1.1.4 staging (1s)
+[ ] iwfoa5q intel-tbb@2023.0.0 staging (1s)
+[ ] ejmj7hj eigen@5.0.1 staging (1s)
+[ ] tsojmr3 snappy@1.2.1 staging (1s)
+[ ] 5vyss6k metis@5.1.0 staging (1s)
+[ ] qizwfnf libaec@1.1.4 cmake (1s)
+[ ] tsojmr3 snappy@1.2.1 cmake (1s)
+[ ] ejmj7hj eigen@5.0.1 cmake (1s)
+[ ] 5vyss6k metis@5.1.0 cmake (1s)
+[ ] iwfoa5q intel-tbb@2023.0.0 cmake (1s)
+[ ] qizwfnf libaec@1.1.4 build (2s)
+[ ] 5vyss6k metis@5.1.0 build (3s)
+[ ] iwfoa5q intel-tbb@2023.0.0 build (3s)
+[ ] ejmj7hj eigen@5.0.1 build (3s)
+[ ] ejmj7hj eigen@5.0.1 install (3s)
+[ ] y5qkvci hdf5@1.14.6 staging (3s)
+[ ] rtvlg27 hdf5@1.14.6 staging (3s)
+[ ] krr2ikf costa@2.3.2 staging (3s)
+[ ] qizwfnf libaec@1.1.4 install (4s)
+[ ] krr2ikf costa@2.3.2 cmake (4s)
+[ ] ilc3d5d hypre@3.1.0 staging (4s)
+[+] qizwfnf libaec@1.1.4 /usr/local/packages/linux-rhel10-cascadelake/libaec/1.1.4-qizwfnf (4s)
+[ ] ilc3d5d hypre@3.1.0 cmake (5s)
+[ ] rtvlg27 hdf5@1.14.6 cmake (5s)
+[ ] y5qkvci hdf5@1.14.6 cmake (5s)
+[ ] 5vyss6k metis@5.1.0 install (5s)
+[+] ejmj7hj eigen@5.0.1 /usr/local/packages/linux-rhel10-cascadelake/eigen/5.0.1-ejmj7hj (5s)
+[+] 5vyss6k metis@5.1.0 /usr/local/packages/linux-rhel10-cascadelake/metis/5.1.0-5vyss6k (6s)
+[ ] iwfoa5q intel-tbb@2023.0.0 install (6s)
+[ ] krr2ikf costa@2.3.2 build (6s)
+[+] iwfoa5q intel-tbb@2023.0.0 /usr/local/packages/linux-rhel10-cascadelake/intel-tbb/2023.0.0-iwfoa5q (6s)
+[ ] tsojmr3 snappy@1.2.1 build (8s)
+[ ] xnury34 parmetis@4.0.3 staging (2s)
+[ ] xnury34 parmetis@4.0.3 cmake (2s)
+[ ] ilc3d5d hypre@3.1.0 build (8s)
+[ ] xnury34 parmetis@4.0.3 build (3s)
+[ ] tsojmr3 snappy@1.2.1 install (9s)
+[+] tsojmr3 snappy@1.2.1 /usr/local/packages/linux-rhel10-cascadelake/snappy/1.2.1-tsojmr3 (10s)
+[ ] ufiamih c-blosc@1.21.6 staging (1s)
+[ ] ufiamih c-blosc@1.21.6 cmake (1s)
+[ ] xnury34 parmetis@4.0.3 install (7s)
+[+] xnury34 parmetis@4.0.3 /usr/local/packages/linux-rhel10-cascadelake/parmetis/4.0.3-xnury34 (7s)
+[ ] ufiamih c-blosc@1.21.6 build (3s)
+[ ] ufiamih c-blosc@1.21.6 install (4s)
+[+] ufiamih c-blosc@1.21.6 /usr/local/packages/linux-rhel10-cascadelake/c-blosc/1.21.6-ufiamih (5s)
+[ ] 6we6if7 superlu-dist@9.2.1 staging (4s)
+[ ] 6we6if7 superlu-dist@9.2.1 cmake (5s)
+[ ] ilc3d5d hypre@3.1.0 install (24s)
+[+] ilc3d5d hypre@3.1.0 /usr/local/packages/linux-rhel10-cascadelake/hypre/3.1.0-ilc3d5d (25s)
+[ ] 6we6if7 superlu-dist@9.2.1 build (15s)
+[ ] rtvlg27 hdf5@1.14.6 build (34s)
+[ ] y5qkvci hdf5@1.14.6 build (34s)
+[ ] krr2ikf costa@2.3.2 install (41s)
+[+] krr2ikf costa@2.3.2 /usr/local/packages/linux-rhel10-cascadelake/costa/2.3.2-krr2ikf (42s)
+[ ] 6we6if7 superlu-dist@9.2.1 install (30s)
+[+] 6we6if7 superlu-dist@9.2.1 /usr/local/packages/linux-rhel10-cascadelake/superlu-dist/9.2.1-6we6if7 (33s)
+[ ] bfzksna cosma@2.8.4 staging (3s)
+[ ] bfzksna cosma@2.8.4 cmake (4s)
+[ ] bfzksna cosma@2.8.4 build (14s)
+[ ] bfzksna cosma@2.8.4 install (18s)
+[+] bfzksna cosma@2.8.4 /usr/local/packages/linux-rhel10-cascadelake/cosma/2.8.4-bfzksna (20s)
+[ ] y5qkvci hdf5@1.14.6 install (1m05s)
+[ ] rtvlg27 hdf5@1.14.6 install (1m05s)
+[+] y5qkvci hdf5@1.14.6 /usr/local/packages/linux-rhel10-cascadelake/hdf5/1.14.6-y5qkvci (1m06s)
+[+] rtvlg27 hdf5@1.14.6 /usr/local/packages/linux-rhel10-cascadelake/hdf5/1.14.6-rtvlg27 (1m06s)
+[ ] arzo6vr netcdf-c@4.10.0 staging (2s)
+[ ] f4wy3h7 netcdf-c@4.10.0 staging (2s)
+[ ] f4wy3h7 netcdf-c@4.10.0 autoreconf (3s)
+[ ] arzo6vr netcdf-c@4.10.0 cmake (3s)
+[ ] f4wy3h7 netcdf-c@4.10.0 configure (3s)
+[ ] f4wy3h7 netcdf-c@4.10.0 build (27s)
+[ ] arzo6vr netcdf-c@4.10.0 build (28s)
+[ ] arzo6vr netcdf-c@4.10.0 install (43s)
+[+] arzo6vr netcdf-c@4.10.0 /usr/local/packages/linux-rhel10-cascadelake/netcdf-c/4.10.0-arzo6vr (44s)
+[ ] a6egage netcdf-cxx4@4.3.1 staging (2s)
+[ ] a6egage netcdf-cxx4@4.3.1 cmake (2s)
+[ ] a6egage netcdf-cxx4@4.3.1 build (5s)
+[ ] f4wy3h7 netcdf-c@4.10.0 install (49s)
+[+] f4wy3h7 netcdf-c@4.10.0 /usr/local/packages/linux-rhel10-cascadelake/netcdf-c/4.10.0-f4wy3h7 (51s)
+[ ] a6egage netcdf-cxx4@4.3.1 install (7s)
+[+] a6egage netcdf-cxx4@4.3.1 /usr/local/packages/linux-rhel10-cascadelake/netcdf-cxx4/4.3.1-a6egage (8s)
+[ ] cijcpzj netcdf-fortran@4.6.2 staging (2s)
+[ ] pelyjc2 gettext@1.0 build (4m42s)
+[ ] cijcpzj netcdf-fortran@4.6.2 autoreconf (3s)
+[ ] cijcpzj netcdf-fortran@4.6.2 configure (3s)
+[ ] vv2mxkn gettext@1.0 install (4m53s)
+[ ] 3ghgheo openblas@0.3.33 install (4m59s)
+[ ] cijcpzj netcdf-fortran@4.6.2 build (20s)
+[+] 3ghgheo openblas@0.3.33 /usr/local/packages/linux-rhel10-cascadelake/openblas/0.3.33-3ghgheo (5m05s)
+[ ] pywzzob netlib-scalapack@2.2.3 staging (1s)
+[ ] pywzzob netlib-scalapack@2.2.3 cmake (1s)
+[ ] pywzzob netlib-scalapack@2.2.3 build (4s)
+[+] vv2mxkn gettext@1.0 /usr/local/packages/linux-rhel10-cascadelake/gettext/1.0-vv2mxkn (5m23s)
+[ ] 47qtswq findutils@4.10.0 staging (0s)
+[ ] x2azogq python@3.14.5 staging (0s)
+[ ] pywzzob netlib-scalapack@2.2.3 install (18s)
+[ ] 47qtswq findutils@4.10.0 autoreconf (0s)
+[ ] 47qtswq findutils@4.10.0 configure (0s)
+[ ] cijcpzj netcdf-fortran@4.6.2 install (44s)
+[+] cijcpzj netcdf-fortran@4.6.2 /usr/local/packages/linux-rhel10-cascadelake/netcdf-fortran/4.6.2-cijcpzj (45s)
+[+] pywzzob netlib-scalapack@2.2.3 /usr/local/packages/linux-rhel10-cascadelake/netlib-scalapack/2.2.3-pywzzob (19s)
+[ ] x2azogq python@3.14.5 configure (1s)
+[ ] x2azogq python@3.14.5 build (35s)
+[ ] 47qtswq findutils@4.10.0 build (39s)
+[ ] 47qtswq findutils@4.10.0 install (43s)
+[ ] ynm6csr parallel-netcdf@1.14.1 install (6m08s)
+[+] 47qtswq findutils@4.10.0 /usr/local/packages/linux-rhel10-cascadelake/findutils/4.10.0-47qtswq (45s)
+[ ] yz4qjje libtool@2.5.4 staging (0s)
+[ ] x3dluzz krb5@1.22.2 staging (0s)
+[+] ynm6csr parallel-netcdf@1.14.1 /usr/local/packages/linux-rhel10-cascadelake/parallel-netcdf/1.14.1-ynm6csr (6m09s)
+[ ] yz4qjje libtool@2.5.4 autoreconf (0s)
+[ ] yz4qjje libtool@2.5.4 configure (0s)
+[ ] x3dluzz krb5@1.22.2 autoreconf (1s)
+[ ] x3dluzz krb5@1.22.2 configure (1s)
+[ ] yz4qjje libtool@2.5.4 build (5s)
+[ ] yz4qjje libtool@2.5.4 install (7s)
+[ ] x2azogq python@3.14.5 install (52s)
+[+] yz4qjje libtool@2.5.4 /usr/local/packages/linux-rhel10-cascadelake/libtool/2.5.4-yz4qjje (8s)
+[ ] 5nbeaaw gmp@6.3.0 staging (0s)
+[ ] 5nbeaaw gmp@6.3.0 autoreconf (0s)
+[ ] 5nbeaaw gmp@6.3.0 configure (6s)
+[ ] x3dluzz krb5@1.22.2 build (15s)
+[+] x2azogq python@3.14.5 /usr/local/packages/linux-rhel10-cascadelake/python/3.14.5-x2azogq (1m01s)
+[ ] jefqha2 python-venv@1.0 staging (0s)
+[ ] gtmc72h libxsmm@1.17 staging (0s)
+[ ] vq2doqy re2c@4.4 staging (0s)
+[ ] jefqha2 python-venv@1.0 install (0s)
+[ ] vq2doqy re2c@4.4 autoreconf (1s)
+[ ] vq2doqy re2c@4.4 configure (1s)
+[+] jefqha2 python-venv@1.0 /usr/local/packages/linux-rhel10-cascadelake/python-venv/1.0-jefqha2 (1s)
+[ ] 42l2coj py-pip@26.1.2 staging (0s)
+[ ] 42l2coj py-pip@26.1.2 install (0s)
+[ ] gtmc72h libxsmm@1.17 edit (1s)
+[ ] gtmc72h libxsmm@1.17 build (1s)
+[ ] vq2doqy re2c@4.4 build (6s)
+[+] 42l2coj py-pip@26.1.2 /usr/local/packages/linux-rhel10-cascadelake/py-pip/26.1.2-42l2coj (5s)
+[ ] bsdsnfa py-setuptools@82.0.1 staging (0s)
+[ ] igoh27m py-wheel@0.45.1 staging (0s)
+[ ] igoh27m py-wheel@0.45.1 install (1s)
+[ ] bsdsnfa py-setuptools@82.0.1 install (1s)
+[+] igoh27m py-wheel@0.45.1 /usr/local/packages/linux-rhel10-cascadelake/py-wheel/0.45.1-igoh27m (2s)
+[ ] x4xpell py-flit-core@3.12.0 staging (0s)
+[ ] x4xpell py-flit-core@3.12.0 install (0s)
+[+] bsdsnfa py-setuptools@82.0.1 /usr/local/packages/linux-rhel10-cascadelake/py-setuptools/82.0.1-bsdsnfa (5s)
+[ ] hj33wwu py-fypp@3.2 staging (0s)
+[+] x4xpell py-flit-core@3.12.0 /usr/local/packages/linux-rhel10-cascadelake/py-flit-core/3.12.0-x4xpell (2s)
+[ ] hj33wwu py-fypp@3.2 install (0s)
+[+] hj33wwu py-fypp@3.2 /usr/local/packages/linux-rhel10-cascadelake/py-fypp/3.2-hj33wwu (2s)
+[ ] 5nbeaaw gmp@6.3.0 build (25s)
+[ ] rvlbltw py-cython@3.2.4 staging (1s)
+[ ] rvlbltw py-cython@3.2.4 install (2s)
+[ ] lzcdx2e py-packaging@26.2 staging (0s)
+[ ] lzcdx2e py-packaging@26.2 install (1s)
+[+] lzcdx2e py-packaging@26.2 /usr/local/packages/linux-rhel10-cascadelake/py-packaging/26.2-lzcdx2e (2s)
+[ ] x3dluzz krb5@1.22.2 install (40s)
+[ ] pelyjc2 gettext@1.0 install (6m49s)
+[ ] optwqdi py-pyproject-metadata@0.11.0 staging (0s)
+[ ] optwqdi py-pyproject-metadata@0.11.0 install (1s)
+[+] optwqdi py-pyproject-metadata@0.11.0 /usr/local/packages/linux-rhel10-cascadelake/py-pyproject-metadata/0.11.0-optwqdi (2s)
+[+] x3dluzz krb5@1.22.2 /usr/local/packages/linux-rhel10-cascadelake/krb5/1.22.2-x3dluzz (43s)
+[ ] kfipdv7 openssh@10.3p1 staging (1s)
+[ ] kfipdv7 openssh@10.3p1 autoreconf (1s)
+[ ] kfipdv7 openssh@10.3p1 configure (1s)
+[ ] 5nbeaaw gmp@6.3.0 install (45s)
+[+] 5nbeaaw gmp@6.3.0 /usr/local/packages/linux-rhel10-cascadelake/gmp/6.3.0-5nbeaaw (46s)
+[ ] ffwg3bf libint@2.11.2 staging (0s)
+[ ] ffwg3bf libint@2.11.2 autoreconf (2s)
+[ ] ffwg3bf libint@2.11.2 configure (3s)
+[ ] vq2doqy re2c@4.4 install (42s)
+[+] vq2doqy re2c@4.4 /usr/local/packages/linux-rhel10-cascadelake/re2c/4.4-vq2doqy (44s)
+[ ] 3nlzv3e ninja@1.13.2 staging (0s)
+[ ] 3nlzv3e ninja@1.13.2 configure (0s)
+[ ] ffwg3bf libint@2.11.2 build (10s)
+[ ] gtmc72h libxsmm@1.17 install (52s)
+[+] gtmc72h libxsmm@1.17 /usr/local/packages/linux-rhel10-cascadelake/libxsmm/1.17-gtmc72h (53s)
+[+] pelyjc2 gettext@1.0 /usr/local/packages/linux-rhel10-cascadelake/gettext/1.0-pelyjc2 (7m20s)
+[ ] d3nmb25 findutils@4.10.0 staging (0s)
+[ ] jprhrje python@3.14.5 staging (0s)
+[ ] d3nmb25 findutils@4.10.0 autoreconf (0s)
+[ ] d3nmb25 findutils@4.10.0 configure (0s)
+[ ] jprhrje python@3.14.5 configure (1s)
+[ ] kfipdv7 openssh@10.3p1 build (39s)
+[ ] kfipdv7 openssh@10.3p1 install (42s)
+[+] kfipdv7 openssh@10.3p1 /usr/local/packages/linux-rhel10-cascadelake/openssh/10.3p1-kfipdv7 (44s)
+[ ] vyoe565 git@2.53.0 staging (0s)
+[ ] vyoe565 git@2.53.0 autoreconf (1s)
+[ ] vyoe565 git@2.53.0 configure (1s)
+[ ] 3nlzv3e ninja@1.13.2 install (30s)
+[+] 3nlzv3e ninja@1.13.2 /usr/local/packages/linux-rhel10-cascadelake/ninja/1.13.2-3nlzv3e (30s)
+[ ] wwcusd4 libxc@7.0.0 staging (1s)
+[ ] x4wvrvs meson@1.11.1 staging (1s)
+[ ] x4wvrvs meson@1.11.1 install (1s)
+[ ] obzvzmt dbcsr@2.9.1 staging (2s)
+[ ] vyoe565 git@2.53.0 build (6s)
+[ ] obzvzmt dbcsr@2.9.1 cmake (3s)
+[ ] wwcusd4 libxc@7.0.0 cmake (5s)
+[+] x4wvrvs meson@1.11.1 /usr/local/packages/linux-rhel10-cascadelake/meson/1.11.1-x4wvrvs (6s)
+[ ] wwcusd4 libxc@7.0.0 build (6s)
+[ ] qca4abc py-meson-python@0.19.0 staging (0s)
+[ ] qca4abc py-meson-python@0.19.0 install (1s)
+[+] qca4abc py-meson-python@0.19.0 /usr/local/packages/linux-rhel10-cascadelake/py-meson-python/0.19.0-qca4abc (3s)
+[ ] obzvzmt dbcsr@2.9.1 build (12s)
+[ ] vyoe565 git@2.53.0 install (18s)
+[+] vyoe565 git@2.53.0 /usr/local/packages/linux-rhel10-cascadelake/git/2.53.0-vyoe565 (25s)
+[ ] wwcusd4 libxc@7.0.0 install (31s)
+[+] wwcusd4 libxc@7.0.0 /usr/local/packages/linux-rhel10-cascadelake/libxc/7.0.0-wwcusd4 (32s)
+[ ] jprhrje python@3.14.5 build (59s)
+[ ] d3nmb25 findutils@4.10.0 build (1m00s)
+[ ] d3nmb25 findutils@4.10.0 install (1m07s)
+[+] d3nmb25 findutils@4.10.0 /usr/local/packages/linux-rhel10-cascadelake/findutils/4.10.0-d3nmb25 (1m09s)
+[ ] 2blmtq4 libtool@2.5.4 staging (1s)
+[ ] 2blmtq4 libtool@2.5.4 autoreconf (1s)
+[ ] 2blmtq4 libtool@2.5.4 configure (1s)
+[ ] jprhrje python@3.14.5 install (1m11s)
+[ ] 2blmtq4 libtool@2.5.4 build (9s)
+[ ] 2blmtq4 libtool@2.5.4 install (10s)
+[+] 2blmtq4 libtool@2.5.4 /usr/local/packages/linux-rhel10-cascadelake/libtool/2.5.4-2blmtq4 (11s)
+[+] jprhrje python@3.14.5 /usr/local/packages/linux-rhel10-cascadelake/python/3.14.5-jprhrje (1m20s)
+[ ] cec57oa hisat2@2.2.1 staging (0s)
+[ ] 7ybvtwe bowtie2@2.5.4 staging (1s)
+[ ] fc5oqi3 spades@4.0.0 staging (1s)
+[ ] bdxpipd icu4c@74.2 staging (1s)
+[ ] cec57oa hisat2@2.2.1 edit (1s)
+[ ] cec57oa hisat2@2.2.1 build (1s)
+[ ] bdxpipd icu4c@74.2 autoreconf (2s)
+[ ] bdxpipd icu4c@74.2 configure (2s)
+[ ] 7ybvtwe bowtie2@2.5.4 edit (2s)
+[ ] 7ybvtwe bowtie2@2.5.4 build (2s)
+[ ] fc5oqi3 spades@4.0.0 cmake (2s)
+[ ] 5ddqxrt petsc@3.25.2 staging (3s)
+[ ] 5ddqxrt petsc@3.25.2 configure (4s)
+[ ] bdxpipd icu4c@74.2 build (9s)
+[ ] fc5oqi3 spades@4.0.0 build (27s)
+[ ] obzvzmt dbcsr@2.9.1 install (1m36s)
+[ ] bdxpipd icu4c@74.2 install (44s)
+[+] bdxpipd icu4c@74.2 /usr/local/packages/linux-rhel10-cascadelake/icu4c/74.2-bdxpipd (46s)
+[ ] 64gt765 boost@1.90.0 staging (0s)
+[+] obzvzmt dbcsr@2.9.1 /usr/local/packages/linux-rhel10-cascadelake/dbcsr/2.9.1-obzvzmt (1m49s)
+[ ] 7ybvtwe bowtie2@2.5.4 install (55s)
+[+] 7ybvtwe bowtie2@2.5.4 /usr/local/packages/linux-rhel10-cascadelake/bowtie2/2.5.4-7ybvtwe (57s)
+[ ] 64gt765 boost@1.90.0 install (26s)
+[ ] 5ddqxrt petsc@3.25.2 build (1m13s)
+[+] rvlbltw py-cython@3.2.4 /usr/local/packages/linux-rhel10-cascadelake/py-cython/3.2.4-rvlbltw (3m23s)
+[ ] hhi3g7w py-numpy@2.4.6 staging (1s)
+[ ] hhi3g7w py-numpy@2.4.6 install (2s)
+[ ] cec57oa hisat2@2.2.1 install (1m36s)
+[+] cec57oa hisat2@2.2.1 /usr/local/packages/linux-rhel10-cascadelake/hisat2/2.2.1-cec57oa (1m37s)
+[ ] fc5oqi3 spades@4.0.0 install (1m58s)
+[+] fc5oqi3 spades@4.0.0 /usr/local/packages/linux-rhel10-cascadelake/spades/4.0.0-fc5oqi3 (2m00s)
+[ ] 5ddqxrt petsc@3.25.2 install (2m03s)
+[+] hhi3g7w py-numpy@2.4.6 /usr/local/packages/linux-rhel10-cascadelake/py-numpy/2.4.6-hhi3g7w (51s)
+[+] 5ddqxrt petsc@3.25.2 /usr/local/packages/linux-rhel10-cascadelake/petsc/3.25.2-5ddqxrt (2m19s)
+[+] 64gt765 boost@1.90.0 /usr/local/packages/linux-rhel10-cascadelake/boost/1.90.0-64gt765 (3m02s)
+[ ] wnelifp revbayes@1.2.2 staging (2s)
+[ ] wnelifp revbayes@1.2.2 cmake (3s)
+[ ] wnelifp revbayes@1.2.2 build (5s)
+[ ] wnelifp revbayes@1.2.2 install (2m18s)
+[+] wnelifp revbayes@1.2.2 /usr/local/packages/linux-rhel10-cascadelake/revbayes/1.2.2-wnelifp (2m19s)
+[ ] ffwg3bf libint@2.11.2 install (9m48s)
+[+] ffwg3bf libint@2.11.2 /usr/local/packages/linux-rhel10-cascadelake/libint/2.11.2-ffwg3bf (9m52s)
+[ ] jfwnw7m cp2k@2026.1 staging (2s)
+[ ] jfwnw7m cp2k@2026.1 cmake (14s)
+[ ] jfwnw7m cp2k@2026.1 build (24s)
+[ ] jfwnw7m cp2k@2026.1 install (5m56s)
+[+] jfwnw7m cp2k@2026.1 /usr/local/packages/linux-rhel10-cascadelake/cp2k/2026.1-jfwnw7m (6m02s)
+=== spack install exited with 0 ===
+==> Regenerating lmod module files
+==> Regenerating tcl module files
+=== done: environments/deepbayou/production (install rc=0) ===
+From https://github.com/lonihpc/spack-rhel10
+ * branch            cluster-results -> FETCH_HEAD
+HEAD is now at 1e71f02 job 21 (db-production) results, exit=3
