@@ -185,6 +185,30 @@ scripts/
   devices (2) is not a multiple of number of processes (8)")→ 每 GPU 一个
   进程:`charmrun ++local +p44 ++ppn 22 namd3 +setcpuaffinity +devices 0,1`。
   用户文档里给 NAMD 的推荐启动方式也应该是这个形式。
+- **Deep Bayou production(`environments/deepbayou/production`,2026-12-07)**:
+  按 db 上 RHEL8 的现有惯例(`/usr/local/packages/linux-rhel8-cascadelake` +
+  `Modules/modulefiles/linux-rhel8-*`,Tcl 格式):软件装到
+  `/usr/local/packages/linux-rhel10-cascadelake/<name>/<version>-<hash7>`;
+  module 同时生成 Tcl(`/usr/local/packages/Modules/modulefiles/tcl/linux-rhel10-cascadelake`)
+  和 Lua(`.../modulefiles/lmod/linux-rhel10-cascadelake`,MODULEPATH 指到
+  `.../Core`),两者 module 名相同,不要同时放进 MODULEPATH;Spack 缓存/
+  license 在 `linux-rhel10-cascadelake/_spack/`。三个目录由 root 建成
+  `root:Admins`、2775(setgid),spack.yaml 里 `packages:all:permissions`
+  (read world / write group / group Admins)+ install-env.sh 里 `umask 002`
+  保证组内可维护。是**重新编译**进去,不是从 /project 拷贝(路径写死在
+  RPATH/shebang/.pc/module 里)。软件清单 = db 上验证过的 27 个 root
+  (tiers 24 + gpu 3 + cosma/bwa;kokkos canary 不进 production;amber/
+  ambertools/mamba 还没在 db 测过)。Tcl 配置在 `config/common/modules.yaml`
+  的 `tcl:` 段(默认不启用,production 用 `enable: [tcl]` 打开):用
+  `exclude_implicits` + `include: [intel-oneapi-compilers, intel-oneapi-mpi,
+  intel-oneapi-mkl, cuda]` 而不是 `hide_implicits`——后者生成
+  `#%Module4.7` 的 `module-hide`,Environment Modules 4.5 不认。工具链
+  external 的 module 名统一成 `{name}/{version}`(之前是 `.../none-none`,
+  lmod/tcl 两边都改了,对 QB4 也生效,不影响 hash)。沙盒验证:concretize
+  通过,fake install 后 Tcl 目录只有目标软件+工具链,安装目录权限
+  `drwxrwsr-x`。提交:
+  `sbatch -J db-production -t 24:00:00 scripts/deepbayou/install-env.sh production`
+  (namd tarball 要先 fetch 进这个环境的 source cache)。
 - **沙盒验证的盲点**:`spack install --fake` 不执行 `cmake_args()` 等构建
   阶段代码,所以 recipe 在这些阶段里 `raise InstallError` 的检查(比如上面
   kokkos 这条)沙盒里发现不了,只有真编才会暴露。对新加的包,可以用

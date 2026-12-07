@@ -66,6 +66,43 @@ modules:
       all:
         autoload: direct
       projections:
+        # Toolchain externals have no compiler, so the generic rule below
+        # would name them e.g. intel-oneapi-mpi/2021.19.0/none-none.
+        intel-oneapi-compilers: "{name}/{version}"
+        intel-oneapi-mpi: "{name}/{version}"
+        intel-oneapi-mkl: "{name}/{version}"
+        cuda: "{name}/{version}"
+        "^mpi ^cuda": "{name}/{version}/{compiler.name}-{compiler.version}-cuda-{^cuda.version}-{^mpi.name}-{^mpi.version}"
+        "^cuda": "{name}/{version}/{compiler.name}-{compiler.version}-cuda-{^cuda.version}"
+        "^mpi": "{name}/{version}/{compiler.name}-{compiler.version}-{^mpi.name}-{^mpi.version}"
+        all: "{name}/{version}/{compiler.name}-{compiler.version}"
+    # Tcl modules (2026-12-07): the existing clusters' module trees
+    # (/usr/local/packages/Modules/modulefiles/linux-rhel8-*) are Tcl, read
+    # by Environment Modules 4.5. Not enabled here - an environment turns
+    # it on with `modules: default: enable: [tcl]` plus a `roots: tcl:`
+    # (Deep Bayou production does; Spack concatenates the enable lists, so
+    # it gets both lmod and tcl). Same leaf names as lmod; no Core/ tier
+    # (Tcl layout is flat by design).
+    tcl:
+      hash_length: 0
+      # NOT hide_implicits: Spack implements that with `module-hide` in a
+      # `#%Module4.7` .modulerc, which Environment Modules 4.5 rejects.
+      # Implicit dependencies simply get no Tcl module; their libraries are
+      # found through RPATH anyway. The toolchain externals are included
+      # explicitly so packages can still autoload them (e.g. cp2k loads
+      # intel-oneapi-mpi -> mpirun on PATH) and users can load the
+      # compilers/MKL/CUDA themselves.
+      exclude_implicits: true
+      include: [intel-oneapi-compilers, intel-oneapi-mpi, intel-oneapi-mkl, cuda]
+      all:
+        autoload: direct
+      projections:
+        # Toolchain externals have no compiler, so the generic rule below
+        # would name them e.g. intel-oneapi-mpi/2021.19.0/none-none.
+        intel-oneapi-compilers: "{name}/{version}"
+        intel-oneapi-mpi: "{name}/{version}"
+        intel-oneapi-mkl: "{name}/{version}"
+        cuda: "{name}/{version}"
         "^mpi ^cuda": "{name}/{version}/{compiler.name}-{compiler.version}-cuda-{^cuda.version}-{^mpi.name}-{^mpi.version}"
         "^cuda": "{name}/{version}/{compiler.name}-{compiler.version}-cuda-{^cuda.version}"
         "^mpi": "{name}/{version}/{compiler.name}-{compiler.version}-{^mpi.name}-{^mpi.version}"

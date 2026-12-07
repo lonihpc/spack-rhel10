@@ -57,6 +57,11 @@ trap push_results EXIT
 # 128 + SIGTERM.
 trap 'exit 143' TERM
 
+# Group-shared trees (production: root:Admins, setgid): keep everything
+# this job writes - module files, caches, stage - group-writable. Spack's
+# `permissions:` config covers installed prefixes only.
+umask 002
+
 # QB4 lesson: a conda (base) shell leaks its own python into Spack.
 unset SPACK_PYTHON
 export SPACK_PYTHON=/usr/bin/python3
@@ -166,5 +171,11 @@ done || true
 # Regenerate modules even if some packages failed - everything that DID
 # install should still get its module file.
 spack module lmod refresh -y --delete-tree || true
+# Tcl modules only where the environment enables them (production): an
+# environment without a tcl root would otherwise write into Spack's own
+# default module directory.
+if spack config get modules | grep -qE '^ +tcl: /'; then
+  spack module tcl refresh -y --delete-tree || true
+fi
 echo "=== done: $ENV_DIR (install rc=$install_rc) ==="
 exit "$install_rc"
