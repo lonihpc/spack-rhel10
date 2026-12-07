@@ -219,6 +219,11 @@ scripts/
   install-env.sh 改成先清空根目录内容(`find -mindepth 1 -delete`)再普通
   refresh,并且只 refresh 环境 `enable` 列表里有的类型(Spack 默认配置
   总会给 tcl 一个 root,不能用 root 判断)。
+- **production 装完(job 22,2026-12-07,db010)**:配额问题解决后(job 20
+  仍是 quota、job 21 中途又被每小时重置回 10G 的配额打断),job 22
+  `spack install` 退出码 0,lmod/tcl 两套 module 刷新无报错。全部 29 个
+  root(27 个目标软件 + cmake/git 等)在 job 19~22 里都装好了;job 22 的
+  日志只列本次新装/重装的包,之前装好的不重复打印。
 - **沙盒验证的盲点**:`spack install --fake` 不执行 `cmake_args()` 等构建
   阶段代码,所以 recipe 在这些阶段里 `raise InstallError` 的检查(比如上面
   kokkos 这条)沙盒里发现不了,只有真编才会暴露。对新加的包,可以用
