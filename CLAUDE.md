@@ -209,6 +209,16 @@ scripts/
   `drwxrwsr-x`。提交:
   `sbatch -J db-production -t 24:00:00 scripts/deepbayou/install-env.sh production`
   (namd tarball 要先 fetch 进这个环境的 source cache)。
+- **production 第一次(job 19,2026-12-07,db010)**:81 个包装进
+  `/usr/local/packages/linux-rhel10-cascadelake` 后撞上 `Disk quota exceeded`
+  (Errno 122,perl/openblas/gettext×2/cmake 都是编译完、往 prefix 搬时失败)
+  ——`/usr/local/packages` 所在文件系统对 fchen14 有配额,需要 sysadmin
+  调整(或给 Admins 组/目录单独配额)。另一个问题:两个 module 目录都
+  `Permission denied`——`module refresh --delete-tree` 会 rmtree 根目录本身
+  再重建,需要父目录(root 所有的 `modulefiles/{tcl,lmod}`)可写。
+  install-env.sh 改成先清空根目录内容(`find -mindepth 1 -delete`)再普通
+  refresh,并且只 refresh 环境 `enable` 列表里有的类型(Spack 默认配置
+  总会给 tcl 一个 root,不能用 root 判断)。
 - **沙盒验证的盲点**:`spack install --fake` 不执行 `cmake_args()` 等构建
   阶段代码,所以 recipe 在这些阶段里 `raise InstallError` 的检查(比如上面
   kokkos 这条)沙盒里发现不了,只有真编才会暴露。对新加的包,可以用

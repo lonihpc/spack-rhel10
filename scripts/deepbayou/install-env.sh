@@ -170,12 +170,25 @@ done || true
 
 # Regenerate modules even if some packages failed - everything that DID
 # install should still get its module file.
-spack module lmod refresh -y --delete-tree || true
-# Tcl modules only where the environment enables them (production): an
-# environment without a tcl root would otherwise write into Spack's own
-# default module directory.
-if spack config get modules | grep -qE '^ +tcl: /'; then
-  spack module tcl refresh -y --delete-tree || true
-fi
+#
+# Not `--delete-tree`: that rmtree()s the module root directory ITSELF and
+# recreates it, which needs write access to its parent. In production the
+# parents (/usr/local/packages/Modules/modulefiles/{tcl,lmod}) belong to
+# root, so job 19 failed with "Permission denied" on both roots. Empty the
+# root's contents instead (same effect: no stale files), then refresh.
+# Tcl only where the environment sets a tcl root (production): otherwise
+# Spack would write into its own default module directory.
+refresh_modules() {
+  local kind=$1 root
+  # Only module types the environment enables (Spack's defaults always
+  # define a tcl root, so the root alone can't tell us).
+  spack python -c "import spack.config as c, sys; sys.exit('$kind' not in (c.get('modules:default:enable') or []))" \
+    >/dev/null 2>&1 || return 0
+  root=$(spack python -c "import spack.config as c; print(c.get('modules:default:roots:$kind') or '')" 2>/dev/null | tail -1)
+  [ -n "$root" ] && [ -d "$root" ] && { find "$root" -mindepth 1 -delete || true; }
+  spack module "$kind" refresh -y || true
+}
+refresh_modules lmod
+refresh_modules tcl
 echo "=== done: $ENV_DIR (install rc=$install_rc) ==="
 exit "$install_rc"
