@@ -9,8 +9,15 @@
 # Without an installer path it downloads
 #   https://github.com/conda-forge/miniforge/releases/download/<version>/Miniforge3-<version>-Linux-x86_64.sh
 #
-# Layout (both parents must exist and be root:Admins 2775 - ask root once):
-#   software  $MINIFORGE_ROOT/<version>           (default /usr/local/packages/miniforge3)
+# Layout (both parents must be writable by Admins; the miniforge3 parent is
+# created here inside the existing root:Admins 2775 install_tree root, the
+# apps module root has to be created once by root):
+#   software  $MINIFORGE_ROOT/<version>
+#             (default /usr/local/packages/linux-rhel10-cascadelake/miniforge3: inside
+#              the Spack install_tree root, next to the Spack-built packages.
+#              Spack ignores directories it did not create; its own layout
+#              is <name>/<version>-<hash7>, so a hash-less <version> dir
+#              never collides.)
 #   module    $APPS_MODULE_ROOT/miniforge3/<version>.lua
 #             (default /usr/local/packages/Modules/modulefiles/lmod/apps,
 #              must be listed in Lmod's .modulespath next to the Spack root)
@@ -18,13 +25,14 @@ set -euo pipefail
 
 VERSION="${1:?usage: $0 <version> [installer.sh]}"
 INSTALLER="${2:-}"
-MINIFORGE_ROOT="${MINIFORGE_ROOT:-/usr/local/packages/miniforge3}"
+MINIFORGE_ROOT="${MINIFORGE_ROOT:-/usr/local/packages/linux-rhel10-cascadelake/miniforge3}"
 APPS_MODULE_ROOT="${APPS_MODULE_ROOT:-/usr/local/packages/Modules/modulefiles/lmod/apps}"
 REPO_ROOT="$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)"
 TEMPLATE="$REPO_ROOT/modulefiles/deepbayou/lmod/miniforge3/template.lua"
 PREFIX="$MINIFORGE_ROOT/$VERSION"
 
 umask 002
+mkdir -p "$MINIFORGE_ROOT" 2>/dev/null || true
 for d in "$MINIFORGE_ROOT" "$APPS_MODULE_ROOT"; do
   [ -d "$d" ] && [ -w "$d" ] || { echo "Need a writable $d (root: mkdir, chown root:Admins, chmod 2775)" >&2; exit 2; }
 done

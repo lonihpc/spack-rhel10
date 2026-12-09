@@ -229,7 +229,7 @@ scripts/
   不作为用户 module。面向用户的 Python 用 **Miniforge3**,在 Spack 之外安装:
   `scripts/deepbayou/install-miniforge.sh <version>`(登录节点直接跑,解压
   installer `-b -p`,写 `<prefix>/.condarc`:conda-forge、不自动激活 base、
-  envs/pkgs 放 `~/.conda`),装到 `/usr/local/packages/miniforge3/<version>`;
+  envs/pkgs 放 `~/.conda`),装到 `/usr/local/packages/linux-rhel10-cascadelake/miniforge3/<version>`(用户决定放进 Spack install_tree 根目录,和 Spack 包并排;Spack 不管它没创建的目录,自己的布局是 `<name>/<version>-<hash7>`,不会冲突);
   手写 modulefile 模板在 `modulefiles/deepbayou/lmod/miniforge3/template.lua`
   (Lmod `source_sh` 引入 conda.sh/mamba.sh,unload 可撤销),装到
   `/usr/local/packages/Modules/modulefiles/lmod/apps/miniforge3/<version>.lua`。
