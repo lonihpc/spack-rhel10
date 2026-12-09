@@ -8,6 +8,8 @@
 -- hand-written file there would be deleted.
 whatis("Name: Miniforge3 (conda / mamba, conda-forge channel)")
 whatis("Version: @VERSION@")
+-- So `module keyword python` / `module spider python` find this module.
+whatis("Keywords: python, conda, mamba, miniconda, anaconda")
 help([[
 Miniforge3 @VERSION@: conda and mamba preconfigured for conda-forge.
 
