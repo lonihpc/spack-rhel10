@@ -224,6 +224,18 @@ scripts/
   `spack install` 退出码 0,lmod/tcl 两套 module 刷新无报错。全部 29 个
   root(27 个目标软件 + cmake/git 等)在 job 19~22 里都装好了;job 22 的
   日志只列本次新装/重装的包,之前装好的不重复打印。
+- **Python / conda(2026-12-09,用户选择方案 2)**:db 上 RHEL10 节点现在
+  用 Lmod;Spack 的 python@3.14.5 只是隐式依赖(Lua 里隐藏、Tcl 里不生成),
+  不作为用户 module。面向用户的 Python 用 **Miniforge3**,在 Spack 之外安装:
+  `scripts/deepbayou/install-miniforge.sh <version>`(登录节点直接跑,解压
+  installer `-b -p`,写 `<prefix>/.condarc`:conda-forge、不自动激活 base、
+  envs/pkgs 放 `~/.conda`),装到 `/usr/local/packages/miniforge3/<version>`;
+  手写 modulefile 模板在 `modulefiles/deepbayou/lmod/miniforge3/template.lua`
+  (Lmod `source_sh` 引入 conda.sh/mamba.sh,unload 可撤销),装到
+  `/usr/local/packages/Modules/modulefiles/lmod/apps/miniforge3/<version>.lua`。
+  **手写 module 不能放进 Spack 的 module 根目录**——install-env.sh 每次
+  refresh 前会清空那里。沙盒里用 26.5.3-0 实际跑过一遍安装脚本(conda
+  26.5.3 / Python 3.14.6,envs_dirs/pkgs_dirs 生效)。
 - **沙盒验证的盲点**:`spack install --fake` 不执行 `cmake_args()` 等构建
   阶段代码,所以 recipe 在这些阶段里 `raise InstallError` 的检查(比如上面
   kokkos 这条)沙盒里发现不了,只有真编才会暴露。对新加的包,可以用
