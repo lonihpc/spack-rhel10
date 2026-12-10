@@ -236,6 +236,11 @@ scripts/
   **手写 module 不能放进 Spack 的 module 根目录**——install-env.sh 每次
   refresh 前会清空那里。沙盒里用 26.5.3-0 实际跑过一遍安装脚本(conda
   26.5.3 / Python 3.14.6,envs_dirs/pkgs_dirs 生效)。
+- **所有权(2026-12-09)**:配额提升是临时的,所以稳态是 `root:Admins`(目录
+  2775、组可写、其他人只读)。每次 production 安装 / module 刷新 / Miniforge
+  更新之后,root 跑 `sudo scripts/deepbayou/finalize-perms.sh`,把新文件的属主
+  (安装者本人,计入个人配额)收回成 root;`--check` 只检查。维护前要先找
+  sysadmin 临时提高安装者的配额。不用 root 跑 Spack 编译。
 - **沙盒验证的盲点**:`spack install --fake` 不执行 `cmake_args()` 等构建
   阶段代码,所以 recipe 在这些阶段里 `raise InstallError` 的检查(比如上面
   kokkos 这条)沙盒里发现不了,只有真编才会暴露。对新加的包,可以用
